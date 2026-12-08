@@ -1,0 +1,28 @@
+@startuml
+actor Користувач
+participant UI
+participant Spreadsheet
+participant ExpressionParser
+participant Cell
+
+Користувач -> UI: EditCell()
+UI -> UI: зчитати ім'я клітинки (напр. "A1")
+UI -> Spreadsheet: GetCell(row, col)
+Spreadsheet --> UI: Cell
+UI -> UI: запитати новий вираз
+Користувач --> UI: "5+3*2"
+UI -> ExpressionParser: Validate("5+3*2", err)
+ExpressionParser -> ExpressionParser: ParseExpression()
+ExpressionParser --> UI: true (синтаксис вірний)
+UI -> Spreadsheet: SetCell(0, 0, "5+3*2")
+Spreadsheet -> Spreadsheet: Recalculate()
+Spreadsheet -> ExpressionParser: Evaluate("5+3*2")
+ExpressionParser -> ExpressionParser: ParseExpression()
+ExpressionParser -> ExpressionParser: ParseTerm()
+ExpressionParser -> ExpressionParser: ParsePower()
+ExpressionParser -> ExpressionParser: ParsePrimary()
+ExpressionParser --> Spreadsheet: 11.0
+Spreadsheet -> Cell: SetValue(11.0)
+Spreadsheet --> UI: готово
+UI --> Користувач: "Значення: 11"
+@enduml

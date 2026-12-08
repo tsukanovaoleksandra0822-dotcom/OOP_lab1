@@ -1,68 +1,44 @@
-# Prerequisites
-*.d
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
-# Precompiled Headers
-*.gch
-*.pch
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
 
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
 *.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
 *.exe
-*.out
-*.app
-
-# Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
-
-# CMake generated files
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-install_manifest.txt
-compile_commands.json
-
-# Temporary files
-*.tmp
+*.pdb
+*.cache
 *.log
-*.bak
-*.swp
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
 
-# vcpkg
-vcpkg_installed/
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# debug information files
-*.dwo
+.idea/
+*.sln.iml
 
-# test output & cache
-Testing/
-.cache/
+*.coverage
+*.coveragexml
+coverage/
+
+node_modules/

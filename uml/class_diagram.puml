@@ -1,0 +1,79 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Cell {
+  - expression: string
+  - value: double
+  - hasValue: bool
+  - hasError: bool
+  - error: string
+  + GetExpression(): string
+  + GetValue(): double
+  + HasValueResult(): bool
+  + HasErrorResult(): bool
+  + GetError(): string
+  + SetExpression(expr: string)
+  + SetValue(val: double)
+  + SetError(err: string)
+  + Clear()
+}
+
+class ExpressionParser {
+  - expr: string
+  - pos: int
+  - sheet: Spreadsheet
+  - calculatingCells: HashSet<string>
+  + Evaluate(expr: string): double
+  + Validate(expr: string, errorMsg: string): bool
+  - ParseExpression(): double
+  - ParseTerm(): double
+  - ParsePower(): double
+  - ParseUnary(): double
+  - ParsePrimary(): double
+  - ParseNumber(): double
+  - ParseIdentifier(): string
+}
+
+class Spreadsheet {
+  - rows: int
+  - cols: int
+  - cells: Cell[,]
+  - parser: ExpressionParser
+  - calculatingCells: HashSet<string>
+  + GetRows(): int
+  + GetCols(): int
+  + GetCell(r, c): Cell
+  + CalculateCell(row, col): double
+  + SetCell(row, col, expr)
+  + Recalculate()
+  + AddRow(pos)
+  + AddColumn(pos)
+  + DeleteRow(pos)
+  + DeleteColumn(pos)
+  + Save(filename)
+  + Load(filename)
+}
+
+class UI {
+  - sheet: Spreadsheet
+  - showExpressionMode: bool
+  + Run()
+  + ShowMenu()
+  + ShowTable()
+  + EditCell()
+  + AddRow()
+  + AddColumn()
+  + DeleteRow()
+  + DeleteColumn()
+  + SaveFile()
+  + LoadFile()
+  + ToggleMode()
+  + Help()
+  + About()
+}
+
+Cell "0..*" o-- Spreadsheet : містить
+Spreadsheet o-- ExpressionParser : використовує
+Spreadsheet "1" o-- UI : містить
+ExpressionParser ..> Spreadsheet : звертається до
+@enduml
