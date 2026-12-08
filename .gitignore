@@ -1,3 +1,4 @@
+# Build results
 [Dd]ebug/
 [Rr]elease/
 x64/
@@ -10,16 +11,19 @@ bld/
 [Ll]og/
 [Ll]ogs/
 
+# Visual Studio
 .vs/
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
 
+# NuGet
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
 
+# .NET
 *.dll
 *.exe
 *.pdb
@@ -30,15 +34,16 @@ project.fragment.lock.json
 artifacts/
 TestResults/
 
+# OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
+# JetBrains Rider
 .idea/
 *.sln.iml
 
+# Code coverage
 *.coverage
 *.coveragexml
 coverage/
-
-node_modules/
